@@ -7,3 +7,5 @@
 
 
 The three docs/media screenshots were captured by the local release test with fictional inputs, rendered by the application, then converted to WebP without metadata.
+
+Documentation gallery: tree-open-desktop and tree-open-mobile are new runtime captures of the public recipient view using synthetic inputs (the mobile image is a detail crop). design-aurora and design-crown are two original design-study captures; the owner confirmed that the visible sample name and the imagery are illustrative, not private recipient data. They were visually checked, converted without source metadata, and are intentionally labeled archival.

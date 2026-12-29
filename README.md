@@ -1,20 +1,52 @@
 # December Wishes
 
-把一封信、几张照片和一首歌，挂上同一棵圣诞树。
+**Hang a letter, your photos, and an optional song on a Christmas tree made of light.**
 
-这是在你电脑上运行的圣诞礼物工作台。你挑选素材、写信、在粒子树里预览，然后导出一份可以自行托管的礼物。不需要制作账号，也不会把照片上传到作者的服务器。
+Make a gift in a local Studio. The person who opens it can turn the glowing tree, discover your photo ornaments, and unfold a letter. No December Wishes account or photo-storage service is needed.
 
-**v0.1.0-rc.1 · 公开预发布候选版。** Windows Chrome 已测试。macOS、iOS 和微信真机尚未独立验证。
+[**Download Studio ZIP**](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.1/December-Wishes-v0.1.0-rc.1-Studio.zip) · [Release notes & checksum](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.1) · [简体中文](README.zh-CN.md)
 
-![December Wishes Studio 工作台实拍，虚构示例](docs/media/studio.webp)
+![An opened December Wishes gift: a glowing gold particle tree with photo ornaments and a quiet glass control bar](docs/media/tree-open-desktop.webp)
 
-[3D 收件页](docs/media/gift-3d.webp) · [弱网阅读页](docs/media/letter.webp)
+*An actual exported gift, opened in Chrome. All example photos and text are fictional.*
 
-## 启动 Studio
+## Make your first gift
 
-普通用户可从 [Releases](https://github.com/GuanyuHe819/december-wishes/releases) 下载 Studio ZIP，解压后按 START-HERE.md 启动；只需 Node.js 24，不用 npm 安装。以下是从源码启动的方式。
+1. **Start Studio.** Install [Node.js 24](https://nodejs.org/). Download and extract the **Studio ZIP**, not GitHub’s “Source code” archive. On Windows, double-click `Open-Studio-Windows.cmd`. On macOS, open Terminal in the extracted folder and run `node start-local.mjs`. Open `http://127.0.0.1:4187/` for your own Studio. No npm install is needed for the ZIP.
+2. **Make it personal.** Write a letter, choose up to 12 photos, and optionally add music you have permission to share. Preview the tree and keep a private editable draft.
+3. **Publish → Download gift ZIP.** The second ZIP contains the encrypted gift, not the Studio or its decryption key. Back up the key separately.
+4. **Host and share.** Deploy the **gift ZIP** with a trusted static host. Paste its public HTTPS address back into Studio to make the full link or QR code. Open the complete link in a private window before sending it. Your recipient needs a browser, not Node.js or Studio.
 
-先装 Node.js 24。Windows 在项目文件夹打开 PowerShell；macOS 在 Terminal 进入项目文件夹。然后运行：
+[English setup & hosting guide](docs/README.en.md) · [中文制作教程](docs/CREATE.md) · [中文部署教程](docs/DEPLOY.md) · [中文隐私说明](docs/PRIVACY.md)
+
+## What it looks like
+
+| Studio | Recipient on a phone-sized screen |
+| :-- | :-- |
+| ![Local Studio editing and previewing a fictional gift](docs/media/studio.webp) | ![Cropped view of the opened particle tree at a 390-pixel browser width](docs/media/tree-open-mobile.webp) |
+| Crop photos, write the letter, and preview the scene before exporting. | Spin the tree and discover the ornaments, or open the [lightweight letter view](docs/media/letter.webp). |
+
+The recipient can start with a lightweight letter and photo previews, then load full-size images or open the 3D scene. The letter remains available when WebGL isn't supported. The gift also includes a keepsake card and browser-dependent video export.
+
+### From the original design studies
+
+<details>
+<summary>See the aurora scene and crown study</summary>
+
+![Original design study: a swallow-topped particle tree over an aurora lake](docs/media/design-aurora.webp)
+
+<img src="docs/media/design-crown.webp" alt="Original mobile design study: gold crown and glass controls on the lit particle tree" width="280">
+
+*Original example captures, not a feature checklist for the public RC. In particular, the older Hands control is not included in this release.*
+
+</details>
+
+
+## Release scope
+
+**v0.1.0-rc.1** is a public pre-release. Windows Chrome was tested for the extracted Studio, standalone gift ZIPs at nested paths, wrong-key rejection, the no-WebGL fallback, and an eight-second MP4 export with playback. macOS, iOS, and WeChat have not been independently verified. Camera tracking and the bundled HEIC decoder are not included. If your browser cannot decode a HEIC photo, convert it to JPEG, PNG, or WebP first.
+
+## Develop from source
 
 ```sh
 npm ci
@@ -22,22 +54,6 @@ npm run build
 npm start
 ```
 
-打开终端显示的本机地址（默认 `http://127.0.0.1:4187/`），保留终端窗口。Windows 如果 PowerShell 禁止 npm.ps1，使用 `npm.cmd` 执行相同命令，不要降低系统安全设置。不要把 Studio 端口开放到公网。
+Run `npm test` for unit tests. [Verification notes](docs/VERIFICATION.md) · [Asset provenance](docs/ASSET-PROVENANCE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-1. 在 Letter、Photos、Scene 编辑素材；最多 12 张照片。
-2. 在预览中确认阅读与播放效果；先保存自己的草稿。草稿可能包含明文私人内容，不能用来部署。
-3. 点击 Publish → Download gift ZIP。保管同屏的密钥备份，ZIP 里没有密钥。
-4. 用自己的静态托管上传 ZIP。把拿到的 HTTPS 地址贴回 Studio 生成完整链接与二维码。用无痕窗口打开完整链接检查。
-
-[制作](docs/CREATE.md) · [部署和分享](docs/DEPLOY.md) · [隐私与限制](docs/PRIVACY.md) · [English](docs/README.en.md)
-
-## 开发
-
-`npm run dev` 仅绑定到本机。修改收信器后重启 dev 以重建收信器。运行 `npm test` 跑离线单元测试。正式发布前另外检查导出和浏览器验收，不能用构建成功代替。
-
-照片示例是自制矢量图，不使用真人素材。开发包不带旧赠礼的图片、信件、音频、域名或部署配置。默认不带背景曲，用户可导入有权分享的音频。原有摄像头手势所需模型未纳入候选包。
-
-
-## 许可证
-
-本项目自有源码使用 [MIT](LICENSE)。第三方依赖和素材分别适用各自的许可证，见 [Third-party notices](THIRD_PARTY_NOTICES.md)。不包含或授权再分发作者的私人礼物或用户上传的素材。
+Original project source is [MIT licensed](LICENSE). Third-party components carry their own terms. This project grants no rights to photos, music, or other material added by users.
