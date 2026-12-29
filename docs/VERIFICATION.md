@@ -16,3 +16,9 @@ December 28, 2026, Windows / Node 24.20 / npm 11.19, Chrome headless. From the i
 The exact exported one-photo ZIP also opened its optional 3D cover in Chrome software WebGL. Forcing WebGL2 unavailable returned to the readable letter. The camera control was hidden. This is not a physical GPU, phone or WeChat test.
 
 The exact ZIP also ran the Make video → Save video loop in Chrome with software WebGL. The independently saved MP4 was 7,168,262 bytes, 864 × 1152, eight seconds; playback advanced in Chromium. The candidate's keepsake soundtrack is intentionally silent.
+
+## RC2 recipient parity
+
+A normal nested share link opens the original 3D invitation. The original dock Letter opens the wax-sealed letter; there is no separate floating button. Off-WebGL remains readable. Hands only fetched the bundled local model after clicking Start camera, the detector initialized with a simulated camera, stopping Hands ended its stream, and denied access preserved the native Letter interaction. No physical camera or gesture accuracy claim. Custom music and full-size media were verified in the scene via existing controls.
+
+RC2 compressed-package verification: the 92-entry Studio ZIP extracted with Windows tar and served from plain Node; WASM and model headers are served with their expected MIME types. Actual browser-produced one- and twelve-photo GIF-free gift ZIPs extracted and passed at about 13.1 and 13.4 MB with the test fixtures, respectively; camera assets are not fetched by the recipient until opted in.

@@ -45,7 +45,7 @@ function action(label, handle) {
   return controls;
 }
 
-async function immersive(gift, story, stamp) {
+async function immersive(gift, story, stamp, deadline, loadMusic, loadPhoto) {
   // The separate view has its own document: styles and animation never take over the reader.
   const probe = document.createElement('canvas');
   const gl = probe.getContext('webgl2');
@@ -57,17 +57,10 @@ async function immersive(gift, story, stamp) {
       import('@fontsource/cormorant-garamond/latin-500.css'),
       import('@fontsource/great-vibes/latin-400.css'),
       import('@fontsource/public-sans/latin-400.css')]);
-    if (stamp!==generation) return false;
+    if (stamp!==generation || deadline.aborted) return false;
     document.documentElement.classList.add('gift-immersive');
     mount=node('div'); document.body.append(mount);
-    present(mount, structuredClone(gift), 'portable-' + story);
-    const camera=mount.querySelector('#gesture');
-    if (camera) { camera.onclick=null; camera.hidden=true; camera.disabled=true; }
-    const back=node('a','Read the letter');
-    back.className='gift-reader-return';
-    const link=new URL(location.href); link.searchParams.delete('view');
-    back.href=link.href; back.referrerPolicy='no-referrer';
-    document.body.append(back);
+    present(mount, structuredClone(gift), 'portable-' + story, undefined, {loadMusic,loadPhoto,hands:true});
     root.hidden=true;
     return true;
   } catch {
@@ -94,8 +87,30 @@ async function render(stamp) {
   if (stamp!==generation) return;
   const gift=validate(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
   if (gift.custom!=null || !gift.photos.every(p=>/^data:image\/(?:jpeg|webp|png);base64,/.test(p.src))) throw Error('invalid');
-  const request3d=new URLSearchParams(location.search).get('view')==='3d';
-  if (request3d && await immersive(gift,manifest.giftId,stamp)) return;
+  const viewMode=new URLSearchParams(location.search).get('view');
+  const weak=navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType??'');
+  const request3d=viewMode==='3d' || (viewMode!=='letter' && !weak);
+  const musicAsset=assets.get('audio');
+  const loadMusic=musicAsset && audioTypes.has(musicAsset.type) ? async () => {
+    const plain=await bundle.decrypt(musicAsset.id,await download(musicAsset.path));
+    if(stamp!==generation) throw Error('Gift changed');
+    return new Blob([plain],{type:musicAsset.type});
+  } : undefined;
+  const loadPhoto=async index=>{
+    const item=assets.get('photo-'+(index+1));
+    if(!item||!imageTypes.has(item.type))throw Error('Full photo unavailable');
+    const plain=await bundle.decrypt(item.id,await download(item.path));
+    if(stamp!==generation)throw Error('Gift changed');
+    return new Blob([plain],{type:item.type});
+  };
+  if (request3d) {
+    const deadline=new AbortController();
+    let timer;
+    try{
+      const timeout=new Promise(resolve=>{timer=setTimeout(()=>{deadline.abort();resolve(false)},4200)});
+      if(await Promise.race([immersive(gift,manifest.giftId,stamp,deadline.signal,loadMusic,loadPhoto),timeout]))return;
+    }finally{clearTimeout(timer)}
+  }
   if (stamp!==generation) return;
   const story=node('article');
   story.append(node('h1','For '+gift.recipient),node('p',gift.intro));
@@ -104,7 +119,7 @@ async function render(stamp) {
   letter.append(node('h2','A letter'),node('p',gift.letter),node('p','From '+gift.sender));
   story.append(letter);
   if (request3d) story.append(node('p','The 3D scene is unavailable here. Your letter and photos are still below.'));
-  else {
+  if(viewMode!=='3d'){
     const scene=node('a','Open the 3D gift');
     const view=new URL(location.href); view.searchParams.set('view','3d');
     scene.href=view.href; scene.target='_blank'; scene.rel='noopener noreferrer'; scene.className='gift-3d-link';

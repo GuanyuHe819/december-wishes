@@ -4,9 +4,9 @@
 
 Make a gift in a local Studio. The person who opens it can turn the glowing tree, discover your photo ornaments, and unfold a letter. No December Wishes account or photo-storage service is needed.
 
-[**Download Studio ZIP**](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.1/December-Wishes-v0.1.0-rc.1-Studio.zip) · [Release notes & checksum](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.1) · [简体中文](README.zh-CN.md)
+[**Download Studio ZIP**](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.2/December-Wishes-v0.1.0-rc.2-Studio.zip) · [Release notes & checksum](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.2) · [简体中文](README.zh-CN.md)
 
-![An opened December Wishes gift: a glowing gold particle tree with photo ornaments and a quiet glass control bar](docs/media/tree-open-desktop.webp)
+![An opened December Wishes gift: a glowing gold particle tree with photo ornaments and a quiet glass control bar](docs/media/tree-open-desktop-v2.webp)
 
 *An actual exported gift, opened in Chrome. All example photos and text are fictional.*
 
@@ -23,10 +23,10 @@ Make a gift in a local Studio. The person who opens it can turn the glowing tree
 
 | Studio | Recipient on a phone-sized screen |
 | :-- | :-- |
-| ![Local Studio editing and previewing a fictional gift](docs/media/studio.webp) | ![Cropped view of the opened particle tree at a 390-pixel browser width](docs/media/tree-open-mobile.webp) |
+| ![Local Studio editing and previewing a fictional gift](docs/media/studio.webp) | ![Cropped view of the opened particle tree at a 390-pixel browser width](docs/media/tree-open-mobile-v2.webp) |
 | Crop photos, write the letter, and preview the scene before exporting. | Spin the tree and discover the ornaments, or open the [lightweight letter view](docs/media/letter.webp). |
 
-The recipient can start with a lightweight letter and photo previews, then load full-size images or open the 3D scene. The letter remains available when WebGL isn't supported. The gift also includes a keepsake card and browser-dependent video export.
+The normal share link opens the original 3D invitation. If 3D is unavailable or takes too long, it falls back to the lightweight letter and photo previews. The gift also includes a keepsake card and browser-dependent video export.
 
 ### From the original design studies
 
@@ -37,14 +37,14 @@ The recipient can start with a lightweight letter and photo previews, then load 
 
 <img src="docs/media/design-crown.webp" alt="Original mobile design study: gold crown and glass controls on the lit particle tree" width="280">
 
-*Original example captures, not a feature checklist for the public RC. In particular, the older Hands control is not included in this release.*
+*Original example captures, not a feature checklist for the public RC. The earlier builds shown here are not compatibility evidence for the current release.*
 
 </details>
 
 
 ## Release scope
 
-**v0.1.0-rc.1** is a public pre-release. Windows Chrome was tested for the extracted Studio, standalone gift ZIPs at nested paths, wrong-key rejection, the no-WebGL fallback, and an eight-second MP4 export with playback. macOS, iOS, and WeChat have not been independently verified. Camera tracking and the bundled HEIC decoder are not included. If your browser cannot decode a HEIC photo, convert it to JPEG, PNG, or WebP first.
+**v0.1.0-rc.2** is a public pre-release. Windows Chrome was tested for the extracted Studio, standalone gift ZIPs at nested paths, wrong-key rejection, the no-WebGL fallback, and an eight-second MP4 export with playback. macOS, iOS, and WeChat have not been independently verified. Hands is opt-in and processes frames locally. Initialization, denial and cleanup were checked with a simulated camera in Windows Chrome. Gesture recognition on physical devices was not certified. No bundled HEIC decoder. If your browser cannot decode a HEIC photo, convert it to JPEG, PNG, or WebP first.
 
 ## Develop from source
 

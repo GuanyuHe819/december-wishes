@@ -8,7 +8,7 @@ import { resolve, sep, extname } from 'node:path'
 
 const scratch=await mkdtemp(resolve('test-results')+sep+'release-')
 const maker=await preview({configFile:false,preview:{host:'127.0.0.1',port:4191,strictPort:true}})
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']})
 const png=await readFile('public/memory3.webp')
 const checks=[]
 const captures=[]
@@ -67,7 +67,7 @@ try{
       if(!f.startsWith(record.dir+sep))throw Error()
       let content=await readFile(f)
       if(corrupt&&pathname.endsWith('/media/photo-1.bin')){content=Buffer.from(content);content[0]^=255}
-      const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'}[extname(f)]||'application/octet-stream'
+      const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.wasm':'application/wasm'}[extname(f)]||'application/octet-stream'
       res.setHeader('content-type',mime);res.setHeader('cache-control','no-store');res.end(content)
     }catch{res.statusCode=404;res.end()}
  })
@@ -79,7 +79,7 @@ try{
    const url=base2+'/nested/'+c.count+'/'
    const media=[]
    page.on('request',r=>{if(r.url().includes('/media/'))media.push(r.url())})
-   await page.goto(url+c.key)
+   await page.goto(url+'?view=letter'+c.key)
    const article=page.locator('article')
    await article.getByText(c.marker,{exact:false}).waitFor()
    assert.equal(await article.locator('figure').count(),c.count)
@@ -105,11 +105,28 @@ try{
    if(c.count===1){
      const view=await browser.newPage({viewport:{width:840,height:750}})
      watch(view,base2)
-     await view.goto(url+'?view=3d'+c.key)
+     await view.goto(url+c.key)
      await view.getByRole('button',{name:/open your gift/i}).waitFor()
      await view.screenshot({path:resolve(scratch,'gift-3d.png')})
-     assert.equal(await view.locator('#gesture').isVisible(),false)
+     const handRequests=[]
+     view.on('request',r=>{if(r.url().includes('/hand-assets/'))handRequests.push(r.url())})
      await view.locator('#open').click()
+     assert.equal(await view.locator('.gift-reader-return').count(),0)
+     assert.equal(handRequests.length,0)
+     await view.getByRole('navigation',{name:'Tree controls'}).getByRole('button',{name:'Hands',exact:true}).click()
+     assert.equal(handRequests.length,0)
+     await view.getByRole('button',{name:'Start camera'}).click()
+     await view.waitForFunction(()=>document.querySelector('#signal')?.dataset.live==='true',{},{timeout:40000})
+     assert(handRequests.some(url=>url.includes('/nested/1/hand-assets/hand_landmarker.task')))
+     assert(handRequests.some(url=>url.endsWith('.wasm')))
+     const liveTracks=await view.locator('#handVideo').evaluateHandle(video=>video.srcObject.getTracks())
+     await view.locator('#gesture').click()
+     assert.equal(await liveTracks.evaluate(tracks=>tracks.every(track=>track.readyState==='ended')),true)
+     const nativeLetter=view.getByRole('navigation',{name:'Tree controls'}).getByRole('button',{name:'Letter',exact:true})
+     await nativeLetter.click({timeout:20000})
+     await view.getByRole('button',{name:/break the seal/i}).click()
+     await view.getByText(c.marker,{exact:false}).waitFor()
+     await view.locator('dialog').evaluate(dialog=>dialog.close())
      await view.locator('#card').click({timeout:20000})
      const make=view.getByRole('button',{name:'Make video'})
      await make.waitFor({timeout:20000})
@@ -128,6 +145,20 @@ try{
      console.log(JSON.stringify({video:film.suggestedFilename(),bytes:(await readFile(path)).length,playback:await video.evaluate(e=>({width:e.videoWidth,height:e.videoHeight,duration:Number.isFinite(e.duration)?e.duration:null}))}))
 
      await view.close()
+     const denied=await browser.newPage()
+     await denied.addInitScript(()=>Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{throw new DOMException('Denied by test','NotAllowedError')}}))
+     watch(denied,base2)
+     const deniedAssets=[]
+     denied.on('request',r=>{if(r.url().includes('/hand-assets/'))deniedAssets.push(r.url())})
+     await denied.goto(url+c.key)
+     await denied.locator('#open').click()
+     await denied.getByRole('navigation',{name:'Tree controls'}).getByRole('button',{name:'Hands',exact:true}).click()
+     await denied.getByRole('button',{name:'Start camera'}).click()
+     await denied.getByText(/Camera access declined/).waitFor()
+     assert.equal(deniedAssets.length,0)
+     await denied.getByRole('navigation',{name:'Tree controls'}).getByRole('button',{name:'Letter',exact:true}).click()
+     await denied.getByRole('button',{name:/break the seal/i}).waitFor()
+     await denied.close()
      const fallback=await browser.newPage()
      await fallback.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t==='webgl2'?null:get.call(this,t,...p)}})
      watch(fallback,base2)
@@ -137,6 +168,21 @@ try{
      await fallback.close()
    }
 
+   if(c.count===12){
+     const rich=await browser.newPage({viewport:{width:850,height:800}})
+     watch(rich,base2)
+     await rich.goto(url+c.key)
+     await rich.locator('#open').click()
+     await rich.locator('.gift.opened:not(.rising)').waitFor({state:'attached'})
+     const soundtrack=rich.getByRole('button',{name:'Play or pause music'})
+     await soundtrack.click()
+     await rich.waitForFunction(()=>document.querySelector('#music')?.classList.contains('playing'))
+     await soundtrack.click()
+     await rich.getByRole('navigation',{name:'Tree controls'}).getByRole('button',{name:'Album',exact:true}).click()
+     await rich.locator('dialog').getByRole('button',{name:/Paper ridge 1/,exact:false}).first().click()
+     await rich.waitForFunction(()=>document.querySelector('dialog img.portrait')?.src.startsWith('blob:'))
+     await rich.close()
+   }
    checks.push({photos:c.count,bytes:c.size,largeLetter:c.count===12,customAudio:c.count===12,offlineMaker:true,corruptionRejected:true,wrongKeyRejected:true})
    await page.close()
  }

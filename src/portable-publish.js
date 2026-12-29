@@ -56,7 +56,7 @@ export async function exportGift(input) {
   }
   const names=JSON.parse(new TextDecoder().decode(await download('runtime.json')))
   if(!Array.isArray(names)||names.length>512||!names.includes('index.html')||
-      names.some(f=>typeof f!=='string'||f.endsWith('/.')||f.endsWith('/..')||! /^(index\.html|assets\/[\w.-]+)$/.test(f))||
+      names.some(f=>typeof f!=='string'||f.endsWith('/.')||f.endsWith('/..')||! /^(index\.html|assets\/[\w.-]+|hand-assets\/(?:hand_landmarker\.task|vision_wasm_(?:nosimd_)?internal\.(?:js|wasm)))$/.test(f))||
       new Set(names).size!==names.length)throw Error('Unexpected recipient runtime')
   for(const name of names){
     let bytes=await download(name)
@@ -69,7 +69,7 @@ export async function exportGift(input) {
     files.set(name,bytes)
   }
   files.set('.nojekyll',new Uint8Array())
-  return {zip:storedZip(files),keyFragment}
+  return {zip:await storedZip(files),keyFragment}
 }
 export function shareLink(raw, keyFragment){
   const url=new URL(raw.trim())

@@ -4,9 +4,9 @@
 
 这是在你电脑上运行的圣诞礼物工作台。你挑选素材、写信、在粒子树里预览，然后导出一份可以自行托管的礼物。不需要制作账号，也不会把照片上传到作者的服务器。
 
-**v0.1.0-rc.1 · 公开预发布候选版。** Windows Chrome 已测试。macOS、iOS 和微信真机尚未独立验证。
+**v0.1.0-rc.2 · 公开预发布候选版。** Windows Chrome 已测试。macOS、iOS 和微信真机尚未独立验证。
 
-![公开版实际运行的粒子树，虚构示例](docs/media/tree-open-desktop.webp)
+![公开版实际运行的粒子树，虚构示例](docs/media/tree-open-desktop-v2.webp)
 
 [工作台实拍](docs/media/studio.webp) · [弱网阅读页](docs/media/letter.webp)
 

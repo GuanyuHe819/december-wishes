@@ -22,6 +22,14 @@ export async function writeDependencyNotices(folder,{studio=false}={}){
     if(!upstream.includes('Copyright (c) 2009 Kazuhiko Arase'))throw Error('Unrecognized QR library copyright')
     await writeFile(join(folder,'qrcode-generator-LICENSE.txt'),mit.replace('Copyright (c) 2026 Guanyu He','Copyright (c) 2009 Kazuhiko Arase'))
   }
+  await writeFile(join(folder,'mediapipe-tasks-vision-LICENSE.txt'),await readFile('licenses/mediapipe-APACHE-2.0.txt'))
+  await writeFile(join(folder,'hand-landmarker-model-NOTICE.txt'),[
+    'Google MediaPipe Hand Landmarker FP16 model, version 1. Unmodified.',
+    'Apache License 2.0; the complete Apache text is in mediapipe-tasks-vision-LICENSE.txt.',
+    'Model and license record: https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full',
+    'Source: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+    'SHA-256: fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1', ''
+  ].join('\n'))
   const media=packageLock.packages['node_modules/mediabunny']
   await writeFile(join(folder,'corresponding-source.txt'),[
     'The bundled MediaBunny code is subject to MPL 2.0. See mediabunny-LICENSE.txt.',

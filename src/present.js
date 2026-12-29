@@ -6,6 +6,7 @@ import { escapeHTML as safe, landscapes, themes, validCrop } from './data.js'
 import { music } from './music.js'
 import { square, setCrop } from './photos.js'
 import {extrasCatalog,jewels,jewelIcon} from './jewels.js'
+import { gestures } from './gesture.js'
 import {horizon} from './scenery.js'
 import {crowns} from './motifs.js'
 
@@ -23,7 +24,7 @@ function addedPieces(saved,original){
   return old.filter(k=>{const i=remaining.indexOf(k);if(i<0)return true;remaining.splice(i,1);return false}).slice(0,8-original.length)
 }
 
-export function present(app,gift,id,selected) {
+export function present(app,gift,id,selected,options={}) {
   const preview=id==='preview',storageKey='wishes-v1:'+id
   const state={preview,skipLaunch:preview&&selected!=null,open:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,snow:gift.snow,theme:gift.theme,extra:[...(gift.ornaments||[])],seen:[],layout:{},fallback:false}
   let starNote='', personal=[], legacyLook=null
@@ -50,6 +51,8 @@ export function present(app,gift,id,selected) {
     catch {toast('Storage unavailable. Changes last until you leave.')}
   }
   const photos=gift.photos,total=photos.length
+  const fullPhotos=new Map()
+  window.addEventListener('pagehide',()=>{for(const url of fullPhotos.values())URL.revokeObjectURL(url);fullPhotos.clear()},{once:true})
   app.className='gift'
   horizon(app,gift.landscape)
   app.dataset.theme=state.theme
@@ -76,7 +79,7 @@ export function present(app,gift,id,selected) {
       <div id="hint">Turn the tree. Tap a gold locket.</div>
     </section>
     <dialog id="dialog"></dialog><output role="status" hidden id="toast"></output>`
-  const soundtrack=music(gift),dialog=byId('dialog'),explore=byId('explore')
+  const soundtrack=music(gift,options.loadMusic),dialog=byId('dialog'),explore=byId('explore')
   // Give the dedication its own first paint. Warm the controls behind
   // the opaque landscape while the renderer draws its first frame.
   if(!preview)requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -149,7 +152,18 @@ export function present(app,gift,id,selected) {
     const picture=dialog.querySelector('.picture'),image=picture.querySelector('img')
     const zoom=byId('photoZoom')
     image.onerror=()=>{if(!picture.isConnected)return;dialog.classList.remove('lightbox');picture.textContent='Photo unavailable.';picture.disabled=true;zoom.disabled=true}
-    image.src=photo.src
+    const photoIndex=current
+    image.src=fullPhotos.get(photoIndex)||photo.src
+    if(options.loadPhoto&&!fullPhotos.has(photoIndex))options.loadPhoto(photoIndex).then(async blob=>{
+      if(!image.isConnected||!dialog.open)return
+      const url=URL.createObjectURL(blob)
+      const check=new Image()
+      check.src=url
+      try{await check.decode()}catch{URL.revokeObjectURL(url);return}
+      if(!image.isConnected||!dialog.open){URL.revokeObjectURL(url);return}
+      fullPhotos.set(photoIndex,url)
+      image.src=url
+    }).catch(()=>{}) // Keep the authenticated preview if the full-size asset fails.
     byId('next').onclick=()=>focus(current+1);byId('previous').onclick=()=>focus(current-1)
     byId('toAlbum').setAttribute('aria-label','Back to album, memory '+(current+1)+' of '+total)
     byId('toAlbum').innerHTML=(current+1)+' / '+total+'<span aria-hidden="true">·</span>'+icon('Images')+'Album'
@@ -336,9 +350,26 @@ export function present(app,gift,id,selected) {
     } catch {if(dialog.open) show('<p>Please check the photo and try again.</p>')}
   }
   byId('card').onclick=()=>card(-1)
-  const hands={stop(){}}
-  byId('gesture').hidden=true
-  byId('gesture').disabled=true
+  const hands=options.hands ? gestures({
+    report:space.report,
+    spread(value){
+      if(dialog.open){if(value||!dialog.classList.contains('photo'))return;dialog.close()}
+      scatter(value)
+    },
+    tracking:space.tracking,lock:space.lock,
+    busy:space.busy,suspended:space.suspended,rotate:space.rotate,focus:space.pinch,interval:space.interval
+  }) : {stop(){}}
+  byId('gesture').hidden=!options.hands
+  byId('gesture').disabled=!options.hands
+  if(options.hands)byId('gesture').onclick=()=>{
+    if(hands.active())return hands.stop()
+    if(!window.isSecureContext){
+      show(`${icon('Hand')}<h2>Camera needs HTTPS</h2><p>This preview supports touch. For hand tracking, open the private HTTPS preview in Safari or Chrome.</p>`)
+      return
+    }
+    show(`${icon('Hand')}<h2>Conduct the stars</h2><p>Open your palm to scatter the photos. Move sideways to bring one to the front. Pinch anywhere to open the gold-framed photo. Make a fist to return.</p><p>Video stays on this device and is never saved. Leaving the tab stops the camera.</p><button class="gold" id="activate">${icon('Camera')}Start camera</button>`)
+    byId('activate').onclick=()=>{dialog.close();hands.start()}
+  }
   byId('spread').onclick=()=>scatter(!spread)
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'){byId('player').hidden=true;byId('music').setAttribute('aria-expanded','false')}

@@ -4,7 +4,7 @@
 
 ## 1. Open Studio
 
-Install [Node.js 24](https://nodejs.org/) and extract the [Studio ZIP](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.1/December-Wishes-v0.1.0-rc.1-Studio.zip):
+Install [Node.js 24](https://nodejs.org/) and extract the [Studio ZIP](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.2/December-Wishes-v0.1.0-rc.2-Studio.zip):
 
 - **Windows:** double-click `Open-Studio-Windows.cmd`.
 - **macOS:** open Terminal in the extracted folder and run `node start-local.mjs`. The command is provided, but macOS was not independently tested.
@@ -29,4 +29,4 @@ Paste the deployed HTTPS URL back into Studio. Generate the full link or QR loca
 
 If the letter won't open, first check whether the full fragment survived copying; try opening it in Chrome or Safari. If high-resolution images fail to load, keep reading and retry them individually. WeChat and regional access vary and are not guaranteed.
 
-[Public release](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.1) · [中文部署教程](DEPLOY.md) · [中文隐私说明](PRIVACY.md)
+[Public release](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.2) · [中文部署教程](DEPLOY.md) · [中文隐私说明](PRIVACY.md)
