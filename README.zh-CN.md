@@ -6,9 +6,9 @@
 
 **v0.1.0-rc.2 · 公开预发布候选版。** Windows Chrome 已测试。macOS、iOS 和微信真机尚未独立验证。
 
-![公开版实际运行的粒子树，虚构示例](docs/media/tree-open-desktop-v2.webp)
+![公开版实际运行的粒子树，虚构示例](docs/media/rc2-tree-desktop.webp)
 
-[工作台实拍](docs/media/studio.webp) · [弱网阅读页](docs/media/letter.webp)
+[工作台实拍](docs/media/rc2-studio.webp) · [从底栏展开的信件](docs/media/rc2-letter-mobile.webp)
 
 [English](README.md)
 
@@ -37,7 +37,7 @@ npm start
 
 `npm run dev` 仅绑定到本机。修改收信器后重启 dev 以重建收信器。运行 `npm test` 跑离线单元测试。正式发布前另外检查导出和浏览器验收，不能用构建成功代替。
 
-照片示例是自制矢量图，不使用真人素材。开发包不带旧赠礼的图片、信件、音频、域名或部署配置。默认不带背景曲，用户可导入有权分享的音频。原有摄像头手势所需模型未纳入候选包。
+照片示例是自制矢量图，不使用真人素材。开发包不带旧赠礼的图片、信件、音频、域名或部署配置。默认不带背景曲，用户可导入有权分享的音频。RC2 恢复 Hands；只有点 Start camera 后才开启，实体验证范围见英文首页。
 
 
 ## 许可证

@@ -6,9 +6,9 @@ Make a gift in a local Studio. The person who opens it can turn the glowing tree
 
 [**Download Studio ZIP**](https://github.com/GuanyuHe819/december-wishes/releases/download/v0.1.0-rc.2/December-Wishes-v0.1.0-rc.2-Studio.zip) · [Release notes & checksum](https://github.com/GuanyuHe819/december-wishes/releases/tag/v0.1.0-rc.2) · [简体中文](README.zh-CN.md)
 
-![An opened December Wishes gift: a glowing gold particle tree with photo ornaments and a quiet glass control bar](docs/media/tree-open-desktop-v2.webp)
+![An opened December Wishes gift: a glowing gold particle tree with photo ornaments and a quiet glass control bar](docs/media/rc2-tree-desktop.webp)
 
-*An actual exported gift, opened in Chrome. All example photos and text are fictional.*
+*Captured from the publicly downloadable RC2 Studio and its exported gift in Chrome. All photos and text in this current example are fictional.*
 
 ## Make your first gift
 
@@ -23,24 +23,12 @@ Make a gift in a local Studio. The person who opens it can turn the glowing tree
 
 | Studio | Recipient on a phone-sized screen |
 | :-- | :-- |
-| ![Local Studio editing and previewing a fictional gift](docs/media/studio.webp) | ![Cropped view of the opened particle tree at a 390-pixel browser width](docs/media/tree-open-mobile-v2.webp) |
-| Crop photos, write the letter, and preview the scene before exporting. | Spin the tree and discover the ornaments, or open the [lightweight letter view](docs/media/letter.webp). |
+| ![Local Studio editing and previewing a fictional gift](docs/media/rc2-studio.webp) | ![Full 390-pixel recipient view with Letter and Hands in the original dock](docs/media/rc2-tree-mobile.webp) |
+| Crop photos, write the letter, and preview the scene before exporting. | Spin the tree and discover the ornaments, or open the [letter opened from the 3D dock](docs/media/rc2-letter-mobile.webp). |
 
 The normal share link opens the original 3D invitation. If 3D is unavailable or takes too long, it falls back to the lightweight letter and photo previews. The gift also includes a keepsake card and browser-dependent video export.
 
-### From the original design studies
-
-<details>
-<summary>See the aurora scene and crown study</summary>
-
-![Original design study: a swallow-topped particle tree over an aurora lake](docs/media/design-aurora.webp)
-
-<img src="docs/media/design-crown.webp" alt="Original mobile design study: gold crown and glass controls on the lit particle tree" width="280">
-
-*Original example captures, not a feature checklist for the public RC. The earlier builds shown here are not compatibility evidence for the current release.*
-
-</details>
-
+[Earlier design studies (archive)](docs/DESIGN-ARCHIVE.md)
 
 ## Release scope
 
