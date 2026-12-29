@@ -1,0 +1,29 @@
+{
+  "name": "december-wishes",
+  "version": "1.8.4",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build-recipient.mjs && vite build --base ./",
+    "start": "vite preview --host 127.0.0.1 --port 4187 --strictPort",
+    "dev": "node scripts/build-recipient.mjs && vite --host 127.0.0.1 --port 4187 --strictPort",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/great-vibes": "5.3.1",
+    "@fontsource/public-sans": "5.3.1",
+    "lucide": "1.91.0",
+    "mediabunny": "1.66.8",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "qrcode-generator": "2.0.4",
+    "sharp": "0.35.6",
+    "vite": "8.4.2"
+  }
+}
