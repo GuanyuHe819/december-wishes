@@ -107,6 +107,11 @@ try{
      watch(view,base2)
      await view.goto(url+c.key)
      await view.getByRole('button',{name:/open your gift/i}).waitFor()
+     const mark=view.locator('.brand img').first()
+     await mark.waitFor({state:'visible'})
+     assert(await mark.evaluate(async image=>{
+       try{await image.decode();return image.naturalWidth>0}catch{return false}
+     }), 'The exported opening screen must display its brand mark at a nested path')
      await view.screenshot({path:resolve(scratch,'gift-3d.png')})
      const handRequests=[]
      view.on('request',r=>{if(r.url().includes('/hand-assets/'))handRequests.push(r.url())})
